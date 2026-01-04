@@ -1,0 +1,35 @@
+# 屏幕正面摄像头检测数据集配置
+# Camera Detection Dataset Configuration
+
+# 数据集根目录
+path: ./datasets/camera_dataset  # 数据集路径
+train: images/train  # 训练集图片目录
+val: images/val    # 验证集图片目录
+test: images/test  # 测试集图片目录
+
+# 类别名称
+names:
+  0: 前置摄像头  # 屏幕正面摄像头
+
+# 模型参数
+nc: 1  # 类别数量
+
+# 图像参数
+imgsz: 640  # 训练图像尺寸
+rect: False  # 矩形训练（关闭）
+batch: 64   # 批次大小（8x V100推荐）
+
+# 数据增强参数
+mosaic: 1.0   # Mosaic增强
+mixup: 0.0    # MixUp增强（建议关闭以保持定位精度）
+copy_paste: 0.0  # 复制粘贴增强（建议关闭）
+hsv_h: 0.015   # HSV色相变化
+hsv_s: 0.7     # HSV饱和度变化
+hsv_v: 0.4     # HSV亮度变化
+degrees: 0.0   # 旋转角度（建议关闭以保持摄像头方向）
+translate: 0.1  # 平移比例
+scale: 0.5     # 缩放范围
+shear: 0.0     # 剪切变换
+perspective: 0.0  # 透视变换
+flipud: 0.0    # 上下翻转
+fliplr: 0.5    # 左右翻转
